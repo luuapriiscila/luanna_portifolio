@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luanna | Portfólio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR ESTILO OS RETRÔ -->
+  <header class="os-topbar">
+    <div class="os-brand" onclick="mudarTela('home')">
+      <span class="star-icon">🌙</span>
+      <span class="brand-name">Luanna</span>
+      <span class="heart-icon">💙</span>
+    </div>
+
+    <nav class="os-nav">
+      <button class="nav-btn active" data-target="home">🏠 Início</button>
+      <button class="nav-btn" data-target="estudos">📖 Estudos</button>
+      <button class="nav-btn" data-target="skins">🎮 Hobbies</button>
+      <button class="nav-btn" data-target="projetos">💼 Trabalho</button>
+      <button class="nav-btn" data-target="sobre">👤 Sobre eu</button>
+      <button class="nav-btn" data-target="contato">✉️ Contato</button>
+    </nav>
+
+    <div class="os-window-controls">
+      <button title="Minimizar" onclick="mostrarToast('Modo janela minimizada simulado!')">_</button>
+      <button title="Tela Cheia" onclick="toggleFullscreen()">□</button>
+      <button title="Reiniciar Mundo" onclick="mudarTela('home')">✕</button>
+    </div>
+  </header>
+
+  <!-- VIEWPORT PRINCIPAL -->
+  <main class="game-viewport">
+
+    <!-- ==========================================
+         TELA 1: INÍCIO (NOITE ENCANTADA DE LUANNA)
+    =========================================== -->
+    <section id="tela-home" class="screen active" style="background-image: url('assets/bg-home.png');">
+      
+      <div class="home-dynamic-caption">
+        <span id="home-dynamic-sub">✨ Escolha um portal abaixo para explorar meu mundo...</span>
+      </div>
+
+      <!-- Widget "Minha Jornada" -->
+      <aside class="pixel-box jornada-widget">
+        <div class="widget-header">⭐ Minha jornada</div>
+        <ul class="checklist" id="jornada-list">
+          <li><label><input type="checkbox" checked onchange="atualizarProgresso()"> Estudar ADS e Cibersegurança</label></li>
+          <li><label><input type="checkbox" checked onchange="atualizarProgresso()"> Evoluir no inglês</label></li>
+          <li><label><input type="checkbox" onchange="atualizarProgresso()"> Trabalhar como Dev Full Stack</label></li>
+          <li><label><input type="checkbox" onchange="atualizarProgresso()"> Realizar meus sonhos ♡</label></li>
+        </ul>
+        <div class="progress-bar-container">
+          <div class="progress-fill" id="jornada-fill" style="width: 50%;"></div>
+          <span class="progress-text" id="jornada-text">2 / 4</span>
+        </div>
+      </aside>
+
+      <!-- 4 PORTAIS INTERATIVOS -->
+      <div class="home-portals-grid">
+        <button class="portal-card" 
+          onmouseenter="destacarPortal('📖 Trilha de Estudos: Código, SQL & Cibersegurança')"
+          onmouseleave="resetarPortal()"
+          onclick="mudarTela('estudos')">
+          <span class="portal-plaque">ESTUDOS</span>
+          <div class="portal-box-content">
+            <span class="portal-desc">Minha trilha de estudo</span>
+            <span class="portal-cta">Explorar ➔</span>
+          </div>
+        </button>
+
+        <button class="portal-card" 
+          onmouseenter="destacarPortal('🎸 Modo Criativo: Guitarra, Crochê & Confeitaria')"
+          onmouseleave="resetarPortal()"
+          onclick="mudarTela('skins')">
+          <span class="portal-plaque">HOBBIES</span>
+          <div class="portal-box-content">
+            <span class="portal-desc">Meus hobbies favoritos</span>
+            <span class="portal-cta">Ver Hobbies ➔</span>
+          </div>
+        </button>
+
+        <button class="portal-card" 
+          onmouseenter="destacarPortal('✨ História & Perfil: Quem é a Luanna?')"
+          onmouseleave="resetarPortal()"
+          onclick="mudarTela('sobre')">
+          <span class="portal-plaque">SOBRE EU</span>
+          <div class="portal-box-content">
+            <span class="portal-desc">Um pouco sobre mim ♡</span>
+            <span class="portal-cta">Conhecer ➔</span>
+          </div>
+        </button>
+
+        <button class="portal-card" 
+          onmouseenter="destacarPortal('💼 Skins Profissionais: Dev, Ilustradora & Eventos')"
+          onmouseleave="resetarPortal()"
+          onclick="mudarTela('projetos')">
+          <span class="portal-plaque">TRABALHO</span>
+          <div class="portal-box-content">
+            <span class="portal-desc">Projetos e criações digitais</span>
+            <span class="portal-cta">Portfólio ➔</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Mini-Player Funcional -->
+      <div class="pixel-box music-widget">
+        <div class="music-title">🎵 <span id="track-name">howl's moving castel - soundtrack </span></div>
+        <div class="music-controls">
+          <button onclick="prevTrack()">⏮</button>
+          <button id="play-pause-btn" onclick="toggleAudio()">▶</button>
+          <button onclick="nextTrack()">⏭</button>
+        </div>
+        <audio id="bg-audio" src="assets/musica.mp3" loop></audio>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         TELA 2: MAPA DE ESTUDOS
+    =========================================== -->
+    <section id="tela-estudos" class="screen" style="background-image: url('assets/bg-estudos.png');">
+      <div class="pixel-box estudos-header-box">
+        <div class="widget-header">📖 Mapa de Estudos</div>
+        <p>Passe o mouse ou clique nas ilhas para explorar minha trilha!</p>
+      </div>
+
+      <div class="char-speech-bubble">Trilha de estudos ✨</div>
+
+      <button class="study-island-btn" style="top: 36%; left: 26.5%;"
+        onmouseenter="previewIlha('Programação (C++ / Python)', '3/5', 'Lógica pura, estruturas de repetição em C++, automação e APIs em Python (Flask/FastAPI).')"
+        onclick="selecionarIlha('Programação (C++ / Python)', '3/5', 'Lógica pura, estruturas de repetição em C++, automação e APIs em Python (Flask/FastAPI).')">
+        <span class="island-title">💻 Programação</span>
+        <span class="island-stars">⭐ 3/5</span>
+      </button>
+
+      <button class="study-island-btn" style="top: 23.5%; left: 45%;"
+        onmouseenter="previewIlha('Cibersegurança', '1/5', 'Fundamentos de redes, ética digital, análise de vulnerabilidades e defesa cibernética.')"
+        onclick="selecionarIlha('Cibersegurança', '1/5', 'Fundamentos de redes, ética digital, análise de vulnerabilidades e defesa cibernética.')">
+        <span class="island-title">🛡️ Cibersegurança</span>
+        <span class="island-stars">⭐ 1/5</span>
+      </button>
+
+      <button class="study-island-btn" style="top: 41.5%; left: 61.5%;"
+        onmouseenter="previewIlha('Desenvolvimento Web', '2/5', 'HTML5 semântico, CSS3 moderno, JavaScript interativo e interfaces UI/UX acolhedoras.')"
+        onclick="selecionarIlha('Desenvolvimento Web', '2/5', 'HTML5 semântico, CSS3 moderno, JavaScript interativo e interfaces UI/UX acolhedoras.')">
+        <span class="island-title">🌐 Dev Web</span>
+        <span class="island-stars">⭐ 2/5</span>
+      </button>
+
+      <button class="study-island-btn" style="top: 61.5%; left: 45.5%;"
+        onmouseenter="previewIlha('Banco de Dados (MySQL)', '1/5', 'Modelagem relacional, consultas estruturadas SQL e arquitetura de dados.')"
+        onclick="selecionarIlha('Banco de Dados (MySQL)', '1/5', 'Modelagem relacional, consultas SQL e arquitetura de dados.')">
+        <span class="island-title">🗄️ Banco de Dados</span>
+        <span class="island-stars">⭐ 1/5</span>
+      </button>
+
+      <button class="study-island-btn" style="top: 63.5%; left: 81%;"
+        onmouseenter="previewIlha('IA e GenAI', '2/5', 'Engenharia de Prompt aplicada, agentes inteligentes e automação com IA generativa.')"
+        onclick="selecionarIlha('IA e GenAI', '2/5', 'Engenharia de Prompt aplicada, agentes inteligentes e automação com IA generativa.')">
+        <span class="island-title">🤖 IA e GenAI</span>
+        <span class="island-stars">⭐ 2/5</span>
+      </button>
+
+      <aside class="pixel-box study-detail-box">
+        <div class="detail-top">
+          <strong id="study-detail-title">💻 Programação (C++ / Python)</strong>
+          <span class="detail-badge" id="study-detail-stars">⭐ 3/5</span>
+        </div>
+        <p id="study-detail-desc">Lógica pura, estruturas de repetição em C++, automação e APIs em Python (Flask/FastAPI).</p>
+      </aside>
+
+      <aside class="pixel-box study-quest-box" onclick="alternarDesafio()">
+        <div class="widget-header">🎯 Próximo Desafio <span style="font-size: 0.7rem; opacity: 0.8;">(clique)</span></div>
+        <p id="study-quest-text">Estudar estruturas de repetição em C++! ➔</p>
+      </aside>
+    </section>
+
+    <!-- ==========================================
+         TELA 3: HOBBIES (CARROSSEL ESTILO JOGO)
+    =========================================== -->
+    <section id="tela-skins" class="screen" style="background-image: url('assets/bg-trabalho.png');">
+      <div class="rpg-stage-header">
+        <div class="rpg-header-badge">🎮</div>
+        <div class="rpg-header-banner">✦ Escolha seu hobby ✦</div>
+        <p class="rpg-header-sub">Qual lado criativo da Luanna você quer explorar hoje?</p>
+      </div>
+
+      <button class="rpg-arrow left" onclick="mudarHobby(-1)" title="Anterior">◀</button>
+      <button class="rpg-arrow right" onclick="mudarHobby(1)" title="Próximo">▶</button>
+
+      <div class="rpg-carousel-stage" id="hobby-stage"></div>
+      <div class="rpg-dots" id="hobby-dots"></div>
+
+      <div class="rpg-bottom-panel">
+        <div class="rpg-panel-col main-col">
+          <h3 class="rpg-role-title" id="hobby-titulo">⭐ Guitarrista & Música 👑</h3>
+          <p class="rpg-role-sub" id="hobby-subtitulo">Acordes, trilhas sonoras e criatividade em cada nota. ♡</p>
+        </div>
+        <div class="rpg-panel-divider"></div>
+        <div class="rpg-panel-col stats-col">
+          <ul id="hobby-skills"></ul>
+        </div>
+        <div class="rpg-panel-divider"></div>
+        <div class="rpg-panel-col desc-col">
+          <strong class="rpg-desc-label">🖌️ Sobre este hobby:</strong>
+          <p class="rpg-role-desc" id="hobby-desc"></p>
+        </div>
+        <button class="rpg-select-btn" onclick="selecionarHobby()">⭐ Selecionar</button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         TELA 4: TRABALHO (CARROSSEL ESTILO JOGO)
+    =========================================== -->
+    <section id="tela-projetos" class="screen" style="background-image: url('assets/bg-trabalho.png');">
+      <div class="rpg-stage-header">
+        <div class="rpg-header-badge">💼</div>
+        <div class="rpg-header-banner">✦ Escolha sua skin ✦</div>
+        <p class="rpg-header-sub">Qual versão profissional da Luanna você quer explorar hoje?</p>
+      </div>
+
+      <button class="rpg-arrow left" onclick="mudarTrabalho(-1)" title="Anterior">◀</button>
+      <button class="rpg-arrow right" onclick="mudarTrabalho(1)" title="Próximo">▶</button>
+
+      <div class="rpg-carousel-stage" id="trabalho-stage"></div>
+      <div class="rpg-dots" id="trabalho-dots"></div>
+
+      <div class="rpg-bottom-panel">
+        <div class="rpg-panel-col main-col">
+          <h3 class="rpg-role-title" id="trabalho-titulo">⭐ Dev Full Stack 👑</h3>
+          <p class="rpg-role-sub" id="trabalho-subtitulo">Transformar ideias em código limpo e acessível. ♡</p>
+        </div>
+        <div class="rpg-panel-divider"></div>
+        <div class="rpg-panel-col stats-col">
+          <ul id="trabalho-skills"></ul>
+        </div>
+        <div class="rpg-panel-divider"></div>
+        <div class="rpg-panel-col desc-col">
+          <strong class="rpg-desc-label">🖌️ Sobre essa skin:</strong>
+          <p class="rpg-role-desc" id="trabalho-desc"></p>
+        </div>
+        <button class="rpg-select-btn" onclick="selecionarTrabalho()">⭐ Selecionar</button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         TELA 5: SOBRE EU
+    =========================================== -->
+    <section id="tela-sobre" class="screen" style="background-image: url('assets/bg-sobre.png');">
+      <div class="sobre-window-content">
+        <h2 class="sobre-titulo">⭐ Sobre mim</h2>
+        <div id="sobre-typewriter" class="sobre-texto"></div>
+        <button class="hotspot-explorar" onclick="mudarTela('estudos')">
+          Vamos explorar? ➔
+        </button>
+      </div>
+
+      <div class="sobre-level-label">Level 1 • Aprendizado Contínuo</div>
+
+      <div class="sobre-badges">
+        <button onclick="mostrarToast('💙 Paixão: Criar soluções com empatia e impacto social!')" title="Valores"></button>
+        <button onclick="mudarTela('skins')" title="Hobbies"></button>
+        <button onclick="mudarTela('projetos')" title="Código"></button>
+        <button onclick="mudarTela('skins')" title="Ilustração"></button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         TELA 6: CONTATO (CORREIO LUNAR / LINKS REAIS)
+    =========================================== -->
+    <section id="tela-contato" class="screen contato-fantasy-screen" style="background-image: url('assets/bg-home.png');">
+      <div class="contato-backdrop">
+        
+        <div class="rpg-mail-window">
+          <div class="rpg-mail-titlebar">
+            <span>🦉 Correio Lunar • Enviar Mensagem</span>
+            <button onclick="mudarTela('home')" title="Voltar ao Início">✕</button>
+          </div>
+
+          <div class="rpg-mail-body">
+            <!-- Links Reais Clicáveis (GitHub, LinkedIn e Gmail) -->
+            <div class="rpg-mail-sidebar">
+              <div class="mail-avatar-card">
+                <div class="mail-moon-badge">🌙 STATUS: ONLINE</div>
+                <h3>Luanna Tavares</h3>
+                <p>Desenvolvedora Full-Stack, Ilustradora & Estudante de ADS em Brasília ✨</p>
+              </div>
+
+              <div class="mail-social-links">
+                <a href="https://github.com/luuapriiscila" target="_blank" class="social-quest-btn">
+                  <span>👾 GitHub</span>
+                  <small>Visitar ➔</small>
+                </a>
+                <a href="https://www.linkedin.com/in/luanna-priscila-a935143b3/" target="_blank" class="social-quest-btn">
+                  <span>💼 LinkedIn</span>
+                  <small>Conectar ➔</small>
+                </a>
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=luannatavares128@gmail.com&su=Contato%20pelo%20Portf%C3%B3lio" target="_blank" rel="noopener noreferrer" class="social-quest-btn">
+                <span>💌 E-mail (Gmail)</span>
+                <small>Abrir Gmail ➔</small>
+                </a>
+              </div>
+            </div>
+
+            <!-- Formulário -->
+            <form class="rpg-mail-form" onsubmit="enviarMensagem(event)">
+              <div class="mail-quest-header">
+                ✦ Nova Missão ou Conversa ✦
+              </div>
+
+              <div class="mail-row">
+                <label>🧙‍♂️ Seu Nome:
+                  <input type="text" id="contato-nome" required placeholder="Como devo te chamar?" />
+                </label>
+
+                <label>🔮 Seu E-mail:
+                  <input type="email" id="contato-email" required placeholder="voce@exemplo.com" />
+                </label>
+              </div>
+
+              <label>🏷️ Assunto da Missão:
+                <select id="contato-assunto">
+                  <option value="Projeto / Freela">💻 Projeto Web ou Freela</option>
+                  <option value="Estágio / Oportunidade">🚀 Oportunidade / Estágio em TI</option>
+                  <option value="Ilustração / Design">🎨 Encomenda de Arte / UI</option>
+                  <option value="Oi">💙 Apenas dizer um oi!</option>
+                </select>
+              </label>
+
+              <label>📜 Sua Mensagem:
+                <textarea id="contato-msg" rows="4" required placeholder="Escreva aqui sua ideia, convite ou mensagem mágica..."></textarea>
+              </label>
+
+              <div class="mail-actions">
+                <button type="button" class="rpg-cancel-btn" onclick="mudarTela('home')">Voltar</button>
+                <button type="submit" class="rpg-select-btn">🦉 Enviar Coruja Mensageira</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <div id="pixel-toast" class="pixel-toast hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
